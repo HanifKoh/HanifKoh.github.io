@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheLittleSip has moved</title>
+<link rel="canonical" href="https://thelittlesip.hanifkoh.workers.dev/">
+<script>
+  // TheLittleSip moved to a new address. Send the visitor to the same page there, keeping everything
+  // after the page's name: an order reference, a shared cup design, a place on the page.
+  (function () {
+    var query = location.search;
+    // A browser remembers its last order under the address it was made on, and that memory does not
+    // move. So when the booking page is opened here without an order named, name the remembered one.
+    try {
+      var last = localStorage.getItem("thelittlesip-last-ref");
+      if (/\/book(\.html)?$/.test(location.pathname) && !/[?&](ref|find)\b/.test(query) && /^TLS-\d{6}-[A-Z0-9]{8}$/.test(last || ""))
+        query += (query ? "&" : "?") + "ref=" + last;
+    } catch (e) {}
+    location.replace("https://thelittlesip.hanifkoh.workers.dev" + location.pathname + query + location.hash);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://thelittlesip.hanifkoh.workers.dev/"></noscript>
+</head>
+<body>
+<p>TheLittleSip has moved to <a href="https://thelittlesip.hanifkoh.workers.dev/">thelittlesip.hanifkoh.workers.dev</a>.</p>
+</body>
+</html>
